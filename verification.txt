@@ -3,13 +3,21 @@ Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
 Upstream statement commit 89d351db9f6d2c0151b641dffaf07fec3b3dc20e
 Upstream statement SHA-256 f9452ee160fd06fb07253fb45770cc278da73704d886678f6c82f9dc304c1375
 
-Revision check. The pinned upstream statement and the three declarations
-MalkisNecessary.sharp_example, MalkisDiameter.exact_diameter and OMA.solution
-were compiled again with Lean 4.33.1. The other 232 imported project modules
-had compiled objects and byte-identical sources in the prior proof build.
-The release driver in proof/verify_diameter.py rebuilds the entire dependency
-tree from source. To include OMA.solution, pass the bundled statement under
-upstream/ using --original-statement, as shown in README.md.
+The prior revision compiled the pinned upstream statement, the five-thread
+sharpness example, MalkisDiameter.exact_diameter, and the original registry
+wrapper. The other 232 imported project modules had compiled objects with
+byte-identical sources in the prior proof build.
+
+This revision adds UniformBound.lean, whose SHA-256 is
+a8a649fc0504b947d6fa733a0fb748864cf40d299cb679bb601f5601e14a61ed.
+It was compiled from source against the same checked diameter theorem and
+pinned dependencies. All previously published Lean sources are unchanged.
+The two new declarations are audited below. The release driver checks all
+five exported declarations when run with the bundled original statement.
+The driver builds 236 project modules in standalone mode and 237 in registry
+mode, counting the statement as one module in each case. To reproduce the
+registry check, pass upstream/oeis-a290642.lean.txt with --original-statement
+as described in README.md.
 
 The upstream file states the original question with a placeholder proof.
 RegistrySolution takes its type via type_of%. The axiom reports below show
@@ -22,6 +30,8 @@ the independent proofs' transitive dependencies.
 'MalkisNecessary.sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MalkisDiameter.exact_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MalkisDiameter.Padding.attainable_succ' depends on axioms: [propext, Quot.sound]
+'MalkisDiameter.uniform_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Independent C++17 antichain verification:
 all 17568 implications verified on 6458424 minimal antecedents; 355914 support inclusions

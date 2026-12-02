@@ -1,26 +1,38 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
-\usepackage[hmargin=0.99in,top=0.86in,bottom=0.86in]{geometry}
+\usepackage[hmargin=0.95in,vmargin=0.79in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={The exact diameter of binary multithreaded programs},pdfauthor={Peiwei Wu and Qian Peng},pdfsubject={Reachability and shortest executions in binary multithreaded programs}}
+\setlength{\emergencystretch}{1em}
+\linespread{0.975}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \title{The exact diameter of binary multithreaded programs}
 \author{Peiwei Wu \qquad Qian Peng\thanks{Corresponding author.}\\[3pt]
 \small The University of Melbourne}
 \date{2 December 2026}
 \begin{document}
+\begingroup
+\makeatletter
+\renewcommand{\@maketitle}{\begin{center}
+{\LARGE\@title\par}\vspace{0.65em}
+{\large\begin{tabular}[t]{c}\@author\end{tabular}\par}
+\vspace{0.45em}\@date
+\end{center}}
+\makeatother
 \maketitle
+\endgroup
 \begin{abstract}
-Consider \(n\) labelled threads, each with one private bit, communicating through a single shared bit. Each thread has its own transition rules. We prove Malkis's conjecture that the maximum finite distance between states is exactly \(3n\) for every number \(n\ge5\) of threads. The lower bound was known. For the upper bound we show that every reachable endpoint admits an execution in which at most three threads act more than once. A five-thread example requires all three. Once the other threads act only once, two counters and a visit condition suffice to put their moves back into a short execution. A finite certificate, verified in Lean, establishes the controller exchanges and the length bounds needed for all \(n\).
+Consider \(n\) labelled threads, each with one private bit, communicating through a single shared bit. Each thread has its own transition rules. We prove Malkis's conjecture that the maximum finite distance between states is exactly \(3n\) for every number \(n\ge5\) of threads. The lower bound was known. For the upper bound we show that every reachable endpoint admits an execution in which at most three threads act more than once. Three are sometimes necessary, even when there are only three threads. Once the other threads act only once, two counters and a visit condition suffice to put their moves back into a short execution. A finite certificate, verified in Lean, establishes the controller exchanges and the length bounds needed for all \(n\).
 \end{abstract}
 
 \section{The distance problem}
 A binary multithreaded program has one shared bit \(g\) and a private bit \(L_i\) for each of its \(n\) threads. A step of thread \(i\) changes the pair \((g,L_i)\) according to its own directed relation \(P_i\) on \(\{0,1\}^2\). All other private bits keep their values. A thread that needs to see a one in shared memory may have to wait for another thread to supply it. Supplying the one can also change a private bit, so the same thread may be unable to supply it a second time.
 
-For a program \(P=(P_1,\ldots,P_n)\) and states \(s,t\) with \(t\) reachable from \(s\), let \(\delta_P(s,t)\) be the minimum number of steps from \(s\) to \(t\). Write \(D(n)\) for the maximum of this distance over all such programs and all such ordered pairs. Malkis and Borgwardt proved a polynomial upper bound in \(n\)~\cite{icdcs}. Malkis subsequently obtained a linear bound for a subclass of programs~\cite{jpdc}. The first six values of \(D(n)\) are \(3,7,13,14,15,18\). Malkis gave a lower bound \(D(n)\ge3n\) and conjectured that it is exact from five threads onward~\cite{oeis}.
+For a program \(P=(P_1,\ldots,P_n)\) and states \(s,t\) with \(t\) reachable from \(s\), let \(\delta_P(s,t)\) be the minimum number of steps from \(s\) to \(t\). Write \(D(n)\) for the maximum of this distance over all such programs and all such ordered pairs. Malkis and Borgwardt proved a polynomial upper bound~\cite{icdcs}. Malkis records \(D(n)\le n^{2^{13}}\) for \(n\ge2\) in OEIS A290642~\cite{oeis}. His later analysis gives \(O(n^{2^{12}})\) in the binary case and the linear bound \(3n\) when even one thread has a strongly connected transition graph on its four local pairs~\cite{jpdc}. The first six values are \(3,7,13,14,15,18\). Malkis constructed programs attaining \(3n\) and conjectured that no program exceeds this length once \(n\ge5\)~\cite{oeis}.
 
 \begin{theorem}\label{thm:main}
 For every \(n\ge5\), \(D(n)=3n\).
@@ -36,9 +48,8 @@ and give each of the \(n-1\) workers the sole move \((1,0)\to(0,1)\). Here and t
 To see that every execution between these endpoints has the same length, let \(k\) count the workers whose private bit is one and let \(c\) be the clock bit. Each clock move raises \(2g+c\) by one. A worker move raises \(3k\) by three and lowers \(2g+c\) by two. The total \(3k+2g+c\) therefore rises by one at every step, from zero to \(3n\).
 
 \paragraph{The upper bound.}
-Given arbitrary rules and a reachable endpoint, we change the execution to that endpoint. First we find three threads that can perform all repeated moves (Section~\ref{sec:normal}). The remaining threads can then be represented by their individual moves. Counting the upward and downward changes they make to the shared bit reduces the path-length question to finitely many cases (Sections~\ref{sec:counters} and~\ref{sec:finite}). Finally we put the original labels back, keeping the total length within \(3n\) (Section~\ref{sec:return}).
+We first choose three threads to perform all repeated moves (Section~\ref{sec:normal}). Counting the upward and downward flips of the other threads reduces the path-length question to finitely many cases (Sections~\ref{sec:counters} and~\ref{sec:finite}). Restoring the original labels gives the bound \(3n\) (Section~\ref{sec:return}).
 
-In public work on the problem, \texttt{moridinamael} proposed using the net change to the shared bit contributed by a thread to extend executions. Later, \texttt{kent234535} suggested the three-thread bound and reported four-thread tests~\cite{board}. The exchange argument below proves the bound for arbitrary thread relations. Its length estimate gives the upper bound in Theorem~\ref{thm:main}.
 
 \section{Choosing the three controllers}\label{sec:normal}
 Complementing the shared bit and any chosen private bits simply relabels states and rules, so we take the initial state to be all zero. We can also discard self-loops. In a \emph{normal execution} three designated threads, called controllers, may move arbitrarily often. Each remaining thread, called an outside thread, moves at most once. The controller labels can depend on the endpoint.
@@ -61,10 +72,10 @@ In either case the retained outside moves can be assigned back to their labels i
 \end{proof}
 
 \begin{proposition}\label{prop:three}
-There is a five-thread binary program and a reachable pair of states such that every execution between them uses at least three threads more than once.
+For each \(n\ge3\), some binary program on \(n\) threads has two states such that the second is reachable from the first and every execution between them uses at least three threads more than once.
 \end{proposition}
 \begin{proof}
-Encode a local pair \((g,\ell)\) by \(g+2\ell\). Give three active threads \(A,B,C\) the following edges, and give the two remaining threads no edges at all.
+Encode a local pair \((g,\ell)\) by \(g+2\ell\). Give three active threads \(A,B,C\) the following edges. Any further threads have no edges.
 \[
 \begin{array}{c|l}
  A & 1\to3,\ 2\to3,\ 3\to1\\
@@ -79,11 +90,11 @@ Start at zero and aim for shared bit one with all private bits zero. The schedul
  \text{reachable states}&\{0,5,9,12\}&\{0,9,11\}&\{0\}.
 \end{array}
 \]
-The target has code \(1\), so each active thread must move. Its first move puts its own bit at one, and only it can return that bit to zero. Hence each must move at least twice.
+The target has code \(1\), so each active thread must move. Its first move puts its own bit at one, and only it can return that bit to zero. Hence each must move at least twice. Adding idle threads leaves these executions and reachable sets unchanged.
 \end{proof}
 
 \section{From unbounded counts to a finite table}\label{sec:counters}
-After suppressing neutral outside moves a trace has four state bits, namely the shared bit and the three controller bits. Its length counts controller moves and outside flips. Write \(m=\min(u,d)\) and \(h=|u-d|\). Fold \(m\) to \(\min(m,3)\). Keep \(h\) if \(h\le5\), and otherwise fold it to \(5+((h-5)\bmod 2)\). Reconstruct a representative pair with the original direction of the excess. Both representative counters are at most nine.
+After suppressing neutral outside moves a trace has four state bits, namely the shared bit and the three controller bits. Its length counts controller moves and outside flips. Write \(m=\min(u,d)\) and \(h=|u-d|\). Fold \(m\) to \(\min(m,3)\). Keep \(h\) if \(h\le5\), and otherwise fold it to \(5+((h-5)\bmod 2)\). Reconstruct a representative pair with the original direction of the excess. The folded excess is at most six, so the larger representative counter is at most \(3+6=9\).
 
 The finite table associates a family of three-controller programs to each representative pair, four-bit endpoint and visit flag. Its initial entry contains every program. Its entries are closed under a legal controller move, an outside flip and dropping a visit requirement. A flip in either direction visits one. Checking a representative and the result of adding one flip requires only \(m\le3\) and \(h\le7\): beyond these cutoffs the minority count has saturated and the excess depends only on parity. These implications carry any actual trace forward into the table. To recover a short execution from a table entry we must also undo the folding.
 
@@ -95,7 +106,7 @@ One lost unit of the minority count is restored by inserting an up flip followed
 
 Consider an excess of up flips. The representative already has \(u-d\ge5\). Since the final shared bit is zero or one, the controllers together supply at least \(u-d-1\ge4\) more down flips than up flips. Some controller contributes at least two. Give its edges weight \(+1\) for a down flip, \(-1\) for an up flip and zero otherwise. Remove simple cycles from its walk on its two private states. The remaining simple path has at most one edge, so some removed cycle has positive weight.
 
-A one-edge cycle of positive weight is a down flip that preserves the private bit. It can be followed by an outside up flip and the two steps repeated. A two-edge cycle of positive weight has either two down flips or one down flip and a neutral edge. In the first case interleave the down flips with outside up flips. In the second, start with the down edge: perform the neutral edge before the outside up flip if it needs shared zero, and after that flip if it needs shared one. Repeat this cycle twice. In each case the insertion starts at an occurrence of the source of a down edge in the original trace, returns the shared and controller bits to their original values, and adds two up flips in at most six steps. Interchanging up and down gives the other excess direction.
+A one-edge cycle of positive weight is a down flip that preserves the private bit. It can be followed by an outside up flip and the two steps repeated. A two-edge cycle of positive weight has either two down flips or one down flip and a neutral edge. In the first case interleave the down flips with outside up flips. In the second, start with the down edge: perform the neutral edge before the outside up flip if it needs shared zero, and after that flip if it needs shared one. Repeat this cycle twice. In each case the insertion starts at an occurrence of the source of a down edge in the original trace, returns the shared and controller bits to their original values, and adds two up flips in at most six steps. For an excess of down flips, the final shared bit \(g\) and the initial value zero give net upward controller movement \(d-u+g\ge d-u\ge5\). The same cycle insertion, with up and down exchanged, adds two down flips.
 
 In the excess regime \(3+u+d\ge8\), so increasing the excess by two increases the budget by six. Inserting a balanced pair increases the budget by at least two. All insertions preserve a required visit to one.
 \end{proof}
@@ -107,7 +118,7 @@ Each controller relation is a subset of the twelve directed non-loop edges on fo
 
 There are three parts to the verification. First, the initial state and the transition inclusions described in Section~\ref{sec:counters} ensure that every reachable requirement occurs in the table. Second, to justify Lemma~\ref{lem:normal}, a table entry before a second use of \(X\) must imply at least one of the two conclusions in that proof. The replacement test substitutes the edge indicators for \(e,f\) in controller position \(i\), retaining the indicators of the other two programs. The displaced thread's single move is tested against its \emph{original} rules. A successful conclusion for a minimal antecedent mask remains successful for every larger mask.
 
-The size of the exchange check can be counted directly. With private input zero there are six choices for the first non-loop edge \(e\). With \(e\) fixed, the private input of \(f\) is fixed and there are six choices for \(f\). For each pair there are four representative minority counts, fifteen signed differences from \(-7\) to \(7\), and eight possible controller private endpoints. At zero outside flips there are eight further cases for the visit requirement. This gives
+The size of the exchange check can be counted directly. With private input zero there are six choices for the first non-loop edge \(e\). With \(e\) fixed, the private input of \(f\) is fixed and there are six choices for \(f\). There are four minority counts. Stored representatives have signed excess between \(-6\) and \(6\), but a single flip can cross that boundary. The exchange check tests all fifteen differences from \(-7\) to \(7\) before folding. For example, excesses five and seven have the same representative, yet a flip toward zero takes them to four and six. The shared input of \(f\) is fixed, leaving \(2^3=8\) possible controller private endpoints. At zero outside flips a required visit to one adds eight cases, one per endpoint. This gives
 \[
  6\cdot6\,(4\cdot15\cdot8+8)=17{,}568
 \]
@@ -115,10 +126,15 @@ exchange implications in the independent minimal-mask check.
 
 Third, membership at a representative must yield an actual trace within budget. This is checked by induction on \(u+d\). One may append a final outside flip to a shorter trace or insert a balanced pair. Where these extensions do not cover a minimal mask, the certificate supplies a stored path, allowing a permutation of the three controller labels. The verifier checks its individual moves, endpoint, counters, visit flag and length. A separate inclusion test checks that the extensions and stored paths cover every required mask. When there are no outside flips and a visit to one is required, the allowance is thirteen steps.
 
-\begin{center}
+Table~\ref{tab:witness} summarizes the Lean certificate. A separate C++ implementation builds the antichains directly and checks distances by breadth-first search. It verifies the exchange implications on \(6{,}458{,}424\) minimal antecedents and checks \(586{,}437\) shortest-path requirements.
+\begin{table}[htbp]
+\centering
+\setlength{\belowcaptionskip}{4pt}
+\caption{Finite witnesses for the three-controller certificate.}
+\label{tab:witness}
 \begin{tabular}{@{}lr@{}}
 \toprule
-Finite witness data used in Lean & Count\\
+Witness data & Count\\
 \midrule
 Internal gates of the decision diagram & 10,147\\
 Distinct listed three-controller programs & 15,200\\
@@ -127,20 +143,31 @@ Boundary requirements checked for path coverage & 840\\
 Path certificates after relabelling, counted per target & 70,637\\
 \bottomrule
 \end{tabular}
-\end{center}
-A separate C++ implementation builds the antichains of minimal masks directly and checks distances by breadth-first search. It verifies the exchange implications on \(6{,}458{,}424\) minimal antecedents, counting each obligation separately, and checks \(586{,}437\) shortest-path requirements.
+\end{table}
+
+
 
 \section{The length of the reconstructed execution}\label{sec:return}
-Choose a normal execution by Lemma~\ref{lem:normal}. Let \(k=u+d\), and let \(r\) count the outside moves that preserve the shared bit. Since every outside thread acts at most once, \(3+k+r\le n\). The finite path check and Lemma~\ref{lem:lift} give a controller trace, including the \(k\) outside flips, of length at most \(B(u,d)\). Assign these flips to the recorded labels. Insert each neutral move at the start or at a visit to one, according to its required shared bit. This adds exactly \(r\) steps and reaches the prescribed labelled endpoint.
-
-The two terms in \(B(u,d)+r\) satisfy
+\begin{corollary}\label{cor:bound}
+For \(n\ge3\), \(D(n)\le\max\{3n,n+10\}\).
+\end{corollary}
+\begin{proof}
+Choose a normal execution by Lemma~\ref{lem:normal}. Let \(r\) count the outside moves that preserve the shared bit. Since each outside thread acts at most once, \(3+u+d+r\le n\). The finite path check and Lemma~\ref{lem:lift} give a trace, including the \(u+d\) outside flips, of length at most \(B(u,d)\). Assign these flips to their recorded labels and insert each neutral move at the start or at a visit to one, as its shared input requires. This reaches the prescribed endpoint in at most \(B(u,d)+r\) steps. The two terms satisfy
 \[
- 3(3+k)+r\le 3n,\qquad 13+k+r\le n+10.
+ 3(3+u+d)+r\le 3n,\qquad 13+u+d+r\le n+10.\qedhere
 \]
-Thus the length is at most \(\max\{3n,n+10\}=3n\) whenever \(n\ge5\). Together with the clock construction this proves Theorem~\ref{thm:main}. The threshold is sharp, since \(D(4)=14>12\)~\cite{oeis}.
+\end{proof}
+
+For three and four threads the bound is respectively 13 and 14, matching the known values~\cite{oeis}. At five threads the two terms coincide. For \(n\ge5\) the clock construction attains \(3n\), proving Theorem~\ref{thm:main}. Together these results give \(D(n)=\max\{3n,n+10\}\) for every \(n\ge3\). The constant \(B(0,0)=13\) agrees with \(D(3)\); the finite path check also enforces this budget when the trace must visit shared value one.
+
+\paragraph{Beyond binary programs.}
+If private states may take three values, each thread can be forced to follow \(0\to1\to2\), so reaching the all-two state can require every thread to move twice. Keeping the private bit binary isolates a different question. With three shared states, how many threads can be forced to act more than once on the way to a reachable endpoint?
 
 \paragraph{Proof materials.}
-The \href{https://github.com/zxcipo753/binary-multithreaded-program-diameter/tree/v1.1.0}{project repository} and \href{https://doi.org/10.5281/zenodo.24748958}{Zenodo archive (doi:10.5281/zenodo.24748958)} include the Lean sources, build instructions and the independent C++ verifier. The declaration \texttt{MalkisDiameter.exact\_diameter} states Theorem~\ref{thm:main} for the original labelled transition system. The five-thread example of Proposition~\ref{prop:three} is verified separately in \texttt{ThreeNecessary.lean}.
+The \href{https://github.com/zxcipo753/binary-multithreaded-program-diameter}{repository} and its Zenodo archive (DOI \href{https://doi.org/10.5281/zenodo.24748081}{10.5281/zenodo.24748081}) provide the sources, build instructions and C++ verifier. In Lean~4.33.1, the kernel checks \texttt{MalkisDiameter.\allowbreak exact\_diameter} using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Its finite certificates are checked in the kernel, without \texttt{native\_decide}. With compiled dependencies, the main theorem module took about six seconds to recheck on Apple silicon. \texttt{ThreeNecessary.lean} checks the five-thread example. \texttt{UniformBound.lean} also derives the small-case bounds from \(D(5)=15\). Adjoining a thread that must flip its private bit once while preserving the shared bit increases the prescribed distance by exactly one. Thus for \(n<5\), padding to five threads gives \(D(n)+(5-n)\le15\).
+
+\paragraph{Acknowledgments.}
+We thank \texttt{moridinamael} for suggesting the shared-bit flux argument and \texttt{kent234535} for proposing the three-controller bound and testing it on four-thread programs.
 
 \paragraph{Author contributions and use of AI.}
 Peiwei Wu and Qian Peng directed the investigation of Malkis's diameter conjecture. They used OpenAI Codex to develop the controller-exchange and length arguments, construct and test the finite certificates, formalize the proofs in Lean, and draft and revise the manuscript.
@@ -150,6 +177,5 @@ Peiwei Wu and Qian Peng directed the investigation of Malkis's diameter conjectu
 \bibitem{oeis} A. Malkis, \emph{Maximum diameter for an \(n\)-threaded binary program}, OEIS A290642, 2017. \url{https://oeis.org/A290642}.
 \bibitem{icdcs} A. Malkis and S. Borgwardt, Reachability in binary multithreaded programs is polynomial, \emph{37th IEEE International Conference on Distributed Computing Systems}, 2017, 2083--2088. \href{https://doi.org/10.1109/ICDCS.2017.290}{doi:10.1109/ICDCS.2017.290}.
 \bibitem{jpdc} A. Malkis, Reachability in parallel programs is polynomial in the number of threads, \emph{J. Parallel Distrib. Comput.} \textbf{162} (2022), 1--16. \href{https://doi.org/10.1016/j.jpdc.2021.11.008}{doi:10.1016/j.jpdc.2021.11.008}.
-\bibitem{board} Left to Solve, \emph{Binary program diameter}, public research notes for \texttt{oeis-a290642}, notes 564013 and 571873 by \texttt{moridinamael} (30 November 2026) and 908904 by \texttt{kent234535} (1 December 2026, UTC). \url{https://lefttosolve.com/p/oeis-a290642}.
 \end{thebibliography}
 \end{document}

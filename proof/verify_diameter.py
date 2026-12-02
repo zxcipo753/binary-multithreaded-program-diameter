@@ -15,13 +15,18 @@ REGISTRY_MODULE = "OMAStatements.S_oeis_a290642"
 REGISTRY_ROOT = "RegistrySolution"
 STANDALONE_ROOT = "MalkisDiameter"
 SHARPNESS_ROOT = "ThreeNecessary"
-AUDITED_THEOREMS = {
-    STANDALONE_ROOT: "MalkisDiameter.exact_diameter",
-    REGISTRY_ROOT: "OMA.solution",
-    SHARPNESS_ROOT: "MalkisNecessary.sharp_example",
-}
+UNIFORM_ROOT = "UniformBound"
 LIBRARIES = ("Mathlib", "Lean", "Init")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+AUDITED_THEOREMS = {
+    STANDALONE_ROOT: {"MalkisDiameter.exact_diameter": AXIOMS},
+    REGISTRY_ROOT: {"OMA.solution": AXIOMS},
+    SHARPNESS_ROOT: {"MalkisNecessary.sharp_example": AXIOMS},
+    UNIFORM_ROOT: {
+        "MalkisDiameter.Padding.attainable_succ": {"propext", "Quot.sound"},
+        "MalkisDiameter.uniform_upper_bound": AXIOMS,
+    },
+}
 
 
 def source_for(directory, name):
@@ -49,6 +54,14 @@ def source_order(directory, roots, registry):
     return ordered
 
 
+def check_axioms(module, output):
+    for theorem, expected in AUDITED_THEOREMS.get(module, {}).items():
+        pattern = rf"'{re.escape(theorem)}' depends on axioms: \[([^\]]*)\]"
+        audit = re.search(pattern, output)
+        if not audit or {a.strip() for a in audit[1].split(",")} != expected:
+            raise SystemExit("Unexpected or missing axiom audit for " + theorem)
+
+
 def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent)
@@ -71,7 +84,7 @@ def run():
             raise SystemExit("Original statement differs from the pinned byte sequence.")
     environment = dict(os.environ)
     environment["LEAN_PATH"] = os.pathsep.join([str(build), environment.get("LEAN_PATH", "")])
-    order = source_order(source, (SHARPNESS_ROOT, root), registry)
+    order = source_order(source, (SHARPNESS_ROOT, UNIFORM_ROOT, root), registry)
     for i, (name, path) in enumerate(order.items(), 1):
         lean_root = source
         if name == REGISTRY_MODULE:
@@ -88,11 +101,7 @@ def run():
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         print(out.stdout, end="", flush=True)
         out.check_returncode()
-        if name in AUDITED_THEOREMS:
-            theorem = re.escape(AUDITED_THEOREMS[name])
-            audit = re.search(rf"'{theorem}' depends on axioms: \[([^\]]*)\]", out.stdout)
-            if not audit or set(a.strip() for a in audit[1].split(",")) != AXIOMS:
-                raise SystemExit("Unexpected or missing axiom audit for " + name)
+        check_axioms(name, out.stdout)
 
 
 if __name__ == "__main__":

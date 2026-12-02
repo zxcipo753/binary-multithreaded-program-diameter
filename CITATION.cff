@@ -12,8 +12,8 @@ authors: &authors
     orcid: "https://orcid.org/0009-0009-2486-2485"
 type: software
 license: Apache-2.0
-version: 1.1.0
-doi: "10.5281/zenodo.24748958"
+version: 1.2.0
+doi: "10.5281/zenodo.24749690"
 repository-code: "https://github.com/zxcipo753/binary-multithreaded-program-diameter"
 keywords:
   - reachability
@@ -27,4 +27,4 @@ preferred-citation:
   title: "The exact diameter of binary multithreaded programs"
   authors: *authors
   year: 2026
-  doi: "10.5281/zenodo.24748958"
+  doi: "10.5281/zenodo.24749690"

@@ -1,8 +1,10 @@
 # The exact diameter of binary multithreaded programs
 
-**Peiwei Wu and Qian Peng** · The University of Melbourne · [Archived manuscript and proof](https://doi.org/10.5281/zenodo.24748958)
+**Peiwei Wu and Qian Peng** · The University of Melbourne · [Version 1.2.0 manuscript and proof](https://doi.org/10.5281/zenodo.24749690)
 
 For every $n\ge5$, the maximum finite shortest-path length over all binary programs with $n$ labelled threads is exactly $3n$. Each thread has one private bit and can update it together with a single shared bit using its own transition rules. Malkis exhibited a program attaining $3n$ and conjectured the matching upper bound. [Original problem (OEIS A290642)](https://oeis.org/A290642) · [Prior work on upper bounds](https://doi.org/10.1016/j.jpdc.2021.11.008)
+
+The proof also gives the upper bound $D(n)\le\max(3n,n+10)$ for $n\ge3$, attaining the known values 13 and 14 at three and four threads. [Uniform bound and independent-thread argument](proof/UniformBound.lean)
 
 The proof constructs a short path to any reachable endpoint. Three threads suffice to perform all repeated moves. The paper gives a five-thread example where all three are necessary, with a seven-step execution that a reader can check by hand. For the length bound, the upward and downward shared-bit flips of the other threads are counted, reduced to a finite range, and restored within the budget. [Read the paper (PDF)](diameter.pdf) · [Exact diameter in Lean](proof/MalkisDiameter.lean) · [Why three controllers are necessary](proof/ThreeNecessary.lean)
 
@@ -37,6 +39,7 @@ lake env python3 "$proof_dir/proof/verify_diameter.py" --build "$proof_dir/build
 | [AllSeedRows](proof/AllSeedRows.lean) | Explicit short paths cover the finite boundary requirements. |
 | [RepairsBookProof](proof/RepairsBookProof.lean) | The 36 pairs of rules permit keeping or exchanging a controller. |
 | [ThreeNecessary](proof/ThreeNecessary.lean) | Three specified threads must each act at least twice to reach the chosen endpoint in a five-thread program. |
+| [UniformBound](proof/UniformBound.lean) | An independent one-step thread raises a prescribed distance by exactly one, yielding the small-case upper bounds from the five-thread theorem. |
 | [MalkisDiameter](proof/MalkisDiameter.lean) | The four finite results discharge every hypothesis of the general bound. |
 
 An independent antichain calculation uses standard C++17.
