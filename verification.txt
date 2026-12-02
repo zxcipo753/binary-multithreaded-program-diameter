@@ -1,11 +1,25 @@
 Lean 4.33.1
 Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
 Upstream statement commit 89d351db9f6d2c0151b641dffaf07fec3b3dc20e
+Upstream statement SHA-256 f9452ee160fd06fb07253fb45770cc278da73704d886678f6c82f9dc304c1375
+
+Revision check. The pinned upstream statement and the three declarations
+MalkisNecessary.sharp_example, MalkisDiameter.exact_diameter and OMA.solution
+were compiled again with Lean 4.33.1. The other 232 imported project modules
+had compiled objects and byte-identical sources in the prior proof build.
+The release driver in proof/verify_diameter.py rebuilds the entire dependency
+tree from source. To include OMA.solution, pass the bundled statement under
+upstream/ using --original-statement, as shown in README.md.
+
+The upstream file states the original question with a placeholder proof.
+RegistrySolution takes its type via type_of%. The axiom reports below show
+the independent proofs' transitive dependencies.
 
 'MalkisEdgeLedger.all_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MalkisEdgeLedger.all_workers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MalkisSeedBank.all_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MalkisRepairCases.all_repairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MalkisNecessary.sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MalkisDiameter.exact_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 

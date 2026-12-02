@@ -14,6 +14,12 @@ import subprocess
 REGISTRY_MODULE = "OMAStatements.S_oeis_a290642"
 REGISTRY_ROOT = "RegistrySolution"
 STANDALONE_ROOT = "MalkisDiameter"
+SHARPNESS_ROOT = "ThreeNecessary"
+AUDITED_THEOREMS = {
+    STANDALONE_ROOT: "MalkisDiameter.exact_diameter",
+    REGISTRY_ROOT: "OMA.solution",
+    SHARPNESS_ROOT: "MalkisNecessary.sharp_example",
+}
 LIBRARIES = ("Mathlib", "Lean", "Init")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -22,7 +28,7 @@ def source_for(directory, name):
     return directory.joinpath(*name.split(".")).with_suffix(".lean")
 
 
-def source_order(directory, root, registry):
+def source_order(directory, roots, registry):
     ordered = {}
     pending = set()
 
@@ -38,7 +44,8 @@ def source_order(directory, root, registry):
         pending.remove(name)
         ordered[name] = path
 
-    visit(root)
+    for root in roots:
+        visit(root)
     return ordered
 
 
@@ -64,7 +71,7 @@ def run():
             raise SystemExit("Original statement differs from the pinned byte sequence.")
     environment = dict(os.environ)
     environment["LEAN_PATH"] = os.pathsep.join([str(build), environment.get("LEAN_PATH", "")])
-    order = source_order(source, root, registry)
+    order = source_order(source, (SHARPNESS_ROOT, root), registry)
     for i, (name, path) in enumerate(order.items(), 1):
         lean_root = source
         if name == REGISTRY_MODULE:
@@ -81,8 +88,9 @@ def run():
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         print(out.stdout, end="", flush=True)
         out.check_returncode()
-        if name in (STANDALONE_ROOT, REGISTRY_ROOT):
-            audit = re.search(r"depends on axioms: \[([^\]]*)\]", out.stdout)
+        if name in AUDITED_THEOREMS:
+            theorem = re.escape(AUDITED_THEOREMS[name])
+            audit = re.search(rf"'{theorem}' depends on axioms: \[([^\]]*)\]", out.stdout)
             if not audit or set(a.strip() for a in audit[1].split(",")) != AXIOMS:
                 raise SystemExit("Unexpected or missing axiom audit for " + name)
 
