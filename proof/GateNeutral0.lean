@@ -1,0 +1,139 @@
+import EdgeBook
+import CompiledGates6
+
+namespace MalkisEdgeLedger
+open MalkisBook MalkisStatic
+set_option maxRecDepth 40000
+set_option maxHeartbeats 4000000
+set_option exponentiation.threshold 20000
+
+noncomputable def e197017673 : EdgeFact :=
+  checked none g325 g1 (by decide)
+noncomputable def e425102693 : EdgeFact :=
+  checked none g701 g4077 (by decide)
+noncomputable def e534324251 : EdgeFact :=
+  checked none g881 g6891 (by decide)
+noncomputable def e547438457 : EdgeFact :=
+  checked none g903 g881 (by decide)
+noncomputable def e547660827 : EdgeFact :=
+  checked none g903 g6891 (by decide)
+noncomputable def e580294050 : EdgeFact :=
+  checked none g957 g4134 (by decide)
+noncomputable def e720434214 : EdgeFact :=
+  checked none g1188 g7002 (by decide)
+noncomputable def e824486872 : EdgeFact :=
+  checked none g1360 g1188 (by decide)
+noncomputable def e824701990 : EdgeFact :=
+  checked none g1360 g7002 (by decide)
+noncomputable def e952512274 : EdgeFact :=
+  checked none g1571 g4310 (by decide)
+noncomputable def e1025967264 : EdgeFact :=
+  checked none g1692 g7116 (by decide)
+noncomputable def e1039103152 : EdgeFact :=
+  checked none g1714 g1692 (by decide)
+noncomputable def e1039303840 : EdgeFact :=
+  checked none g1714 g7116 (by decide)
+noncomputable def e1127106468 : EdgeFact :=
+  checked none g1859 g4480 (by decide)
+noncomputable def e1376965951 : EdgeFact :=
+  checked none g2271 g7231 (by decide)
+noncomputable def e1570162783 : EdgeFact :=
+  checked none g2590 g2271 (by decide)
+noncomputable def e1570346303 : EdgeFact :=
+  checked none g2590 g7231 (by decide)
+noncomputable def e1711496382 : EdgeFact :=
+  checked none g2823 g4626 (by decide)
+noncomputable def e1780098415 : EdgeFact :=
+  checked none g2936 g7343 (by decide)
+noncomputable def e1793271932 : EdgeFact :=
+  checked none g2958 g2936 (by decide)
+noncomputable def e1793434991 : EdgeFact :=
+  checked none g2958 g7343 (by decide)
+noncomputable def e1901245739 : EdgeFact :=
+  checked none g3136 g4795 (by decide)
+noncomputable def e2080781653 : EdgeFact :=
+  checked none g3432 g7453 (by decide)
+noncomputable def e2162470956 : EdgeFact :=
+  checked none g3567 g3432 (by decide)
+noncomputable def e2162619733 : EdgeFact :=
+  checked none g3567 g7453 (by decide)
+noncomputable def e2287405526 : EdgeFact :=
+  checked none g3773 g4938 (by decide)
+noncomputable def e2354185642 : EdgeFact :=
+  checked none g3883 g7566 (by decide)
+noncomputable def e2367385947 : EdgeFact :=
+  checked none g3905 g3883 (by decide)
+noncomputable def e2367522218 : EdgeFact :=
+  checked none g3905 g7566 (by decide)
+noncomputable def e2435324311 : EdgeFact :=
+  checked none g4017 g5047 (by decide)
+noncomputable def e2471791178 : EdgeFact :=
+  checked none g4077 g7598 (by decide)
+noncomputable def e2488068551 : EdgeFact :=
+  checked none g4104 g5159 (by decide)
+noncomputable def e2506345959 : EdgeFact :=
+  checked none g4134 g7623 (by decide)
+noncomputable def e2578398020 : EdgeFact :=
+  checked none g4253 g5280 (by decide)
+noncomputable def e2613040417 : EdgeFact :=
+  checked none g4310 g7673 (by decide)
+noncomputable def e2664482516 : EdgeFact :=
+  checked none g4395 g5360 (by decide)
+noncomputable def e2716096998 : EdgeFact :=
+  checked none g4480 g7706 (by decide)
+noncomputable def e2769967037 : EdgeFact :=
+  checked none g4569 g5477 (by decide)
+noncomputable def e2804605068 : EdgeFact :=
+  checked none g4626 g7752 (by decide)
+noncomputable def e2859690039 : EdgeFact :=
+  checked none g4717 g5591 (by decide)
+noncomputable def e2907055441 : EdgeFact :=
+  checked none g4795 g7785 (by decide)
+noncomputable def e2963355788 : EdgeFact :=
+  checked none g4888 g5704 (by decide)
+noncomputable def e2993744480 : EdgeFact :=
+  checked none g4938 g7820 (by decide)
+noncomputable def e3037923442 : EdgeFact :=
+  checked none g5011 g5814 (by decide)
+noncomputable def e3059821707 : EdgeFact :=
+  checked none g5047 g7835 (by decide)
+noncomputable def e3115521507 : EdgeFact :=
+  checked none g5139 g5907 (by decide)
+noncomputable def e3127718261 : EdgeFact :=
+  checked none g5159 g7869 (by decide)
+noncomputable def e3159171998 : EdgeFact :=
+  checked none g5211 g6002 (by decide)
+noncomputable def e3201070243 : EdgeFact :=
+  checked none g5280 g7891 (by decide)
+noncomputable def e3222218518 : EdgeFact :=
+  checked none g5315 g6026 (by decide)
+noncomputable def e3249568548 : EdgeFact :=
+  checked none g5360 g7936 (by decide)
+noncomputable def e3282235774 : EdgeFact :=
+  checked none g5414 g6098 (by decide)
+noncomputable def e3320495920 : EdgeFact :=
+  checked none g5477 g7964 (by decide)
+noncomputable def e3362258005 : EdgeFact :=
+  checked none g5546 g6173 (by decide)
+noncomputable def e3389605186 : EdgeFact :=
+  checked none g5591 g8006 (by decide)
+noncomputable def e3421669201 : EdgeFact :=
+  checked none g5644 g6249 (by decide)
+noncomputable def e3458107726 : EdgeFact :=
+  checked none g5704 g8034 (by decide)
+noncomputable def e3499872845 : EdgeFact :=
+  checked none g5773 g6325 (by decide)
+noncomputable def e3524791790 : EdgeFact :=
+  checked none g5814 g8066 (by decide)
+noncomputable def e3564133964 : EdgeFact :=
+  checked none g5879 g6408 (by decide)
+noncomputable def e3581169689 : EdgeFact :=
+  checked none g5907 g8081 (by decide)
+noncomputable def e3622938286 : EdgeFact :=
+  checked none g5976 g6466 (by decide)
+noncomputable def e3638760374 : EdgeFact :=
+  checked none g6002 g8106 (by decide)
+noncomputable def e3653310106 : EdgeFact :=
+  checked none g6026 g8126 (by decide)
+noncomputable def findNeutral0 (x : Nat) : EdgeFact := (if x < 2506345959 then (if x < 1570346303 then (if x < 824701990 then (if x < 547660827 then (if x < 534324251 then (if x < 425102693 then e197017673 else e425102693) else (if x < 547438457 then e534324251 else e547438457)) else (if x < 720434214 then (if x < 580294050 then e547660827 else e580294050) else (if x < 824486872 then e720434214 else e824486872))) else (if x < 1039303840 then (if x < 1025967264 then (if x < 952512274 then e824701990 else e952512274) else (if x < 1039103152 then e1025967264 else e1039103152)) else (if x < 1376965951 then (if x < 1127106468 then e1039303840 else e1127106468) else (if x < 1570162783 then e1376965951 else e1570162783)))) else (if x < 2162619733 then (if x < 1793434991 then (if x < 1780098415 then (if x < 1711496382 then e1570346303 else e1711496382) else (if x < 1793271932 then e1780098415 else e1793271932)) else (if x < 2080781653 then (if x < 1901245739 then e1793434991 else e1901245739) else (if x < 2162470956 then e2080781653 else e2162470956))) else (if x < 2367522218 then (if x < 2354185642 then (if x < 2287405526 then e2162619733 else e2287405526) else (if x < 2367385947 then e2354185642 else e2367385947)) else (if x < 2471791178 then (if x < 2435324311 then e2367522218 else e2435324311) else (if x < 2488068551 then e2471791178 else e2488068551))))) else (if x < 3201070243 then (if x < 2907055441 then (if x < 2716096998 then (if x < 2613040417 then (if x < 2578398020 then e2506345959 else e2578398020) else (if x < 2664482516 then e2613040417 else e2664482516)) else (if x < 2804605068 then (if x < 2769967037 then e2716096998 else e2769967037) else (if x < 2859690039 then e2804605068 else e2859690039))) else (if x < 3059821707 then (if x < 2993744480 then (if x < 2963355788 then e2907055441 else e2963355788) else (if x < 3037923442 then e2993744480 else e3037923442)) else (if x < 3127718261 then (if x < 3115521507 then e3059821707 else e3115521507) else (if x < 3159171998 then e3127718261 else e3159171998)))) else (if x < 3458107726 then (if x < 3320495920 then (if x < 3249568548 then (if x < 3222218518 then e3201070243 else e3222218518) else (if x < 3282235774 then e3249568548 else e3282235774)) else (if x < 3389605186 then (if x < 3362258005 then e3320495920 else e3362258005) else (if x < 3421669201 then e3389605186 else e3421669201))) else (if x < 3581169689 then (if x < 3524791790 then (if x < 3499872845 then e3458107726 else e3499872845) else (if x < 3564133964 then e3524791790 else e3564133964)) else (if x < 3638760374 then (if x < 3622938286 then e3581169689 else e3622938286) else (if x < 3653310106 then e3638760374 else e3653310106))))))
+end MalkisEdgeLedger

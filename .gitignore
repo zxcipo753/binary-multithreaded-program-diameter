@@ -1,0 +1,6 @@
+/build/
+/build-registry/
+/check-basis
+/upstream.lean
+__pycache__/
+*.olean

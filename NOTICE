@@ -1,0 +1,10 @@
+The exact diameter of binary multithreaded programs
+Peiwei Wu and Qian Peng
+
+The definitions in proof/OMAStatements/S_oeis_a290642.lean are taken from the Left to Solve open-math-agents repository, distributed under the Apache License, Version 2.0. The standalone copy ends after the definition of AttainableLengths. The original conjecture declaration can be restored using the verification driver.
+
+Upstream source
+https://github.com/lefttosolve2/open-math-agents/blob/89d351db9f6d2c0151b641dffaf07fec3b3dc20e/statements/oeis-a290642.lean
+
+The manuscript (diameter.pdf and diameter.tex) is made available under the Creative Commons Attribution 4.0 International license.
+https://creativecommons.org/licenses/by/4.0/

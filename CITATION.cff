@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and the verification materials."
+title: "The exact diameter of binary multithreaded programs"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    affiliation: The University of Melbourne
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    affiliation: The University of Melbourne
+type: software
+license: Apache-2.0
+version: 1.0.0
+doi: "10.5281/zenodo.24748082"
+repository-code: "https://github.com/zxcipo753/binary-multithreaded-program-diameter"
+keywords:
+  - reachability
+  - graph diameter
+  - binary multithreaded programs
+  - Lean
+  - formal verification

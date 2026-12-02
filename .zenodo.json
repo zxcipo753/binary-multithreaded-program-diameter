@@ -1,0 +1,35 @@
+{
+  "title": "The exact diameter of binary multithreaded programs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>In a binary multithreaded program, a step updates one shared bit and the private bit of a single labelled thread. For every n ≥ 5, the greatest finite shortest-path length over all n-thread programs and reachable endpoint pairs is 3n. This proves the conjecture recorded in OEIS A290642. The upper bound follows by rearranging a run so that at most three threads act more than once. Counts of the remaining shared-bit flips are reduced to a fixed finite range. A Lean proof checks path coverage and every required controller exchange. The accompanying source includes the proof, its build instructions, and an independent C++ verifier.</p><p><strong>Author contributions and use of AI.</strong> Peiwei Wu and Qian Peng directed the project toward a complete proof of the registered diameter conjecture. They used OpenAI Codex to develop the normal-form argument, construct and test the finite certificates, implement the Lean formalization, and draft the exposition. The public discussion of single-thread flux and pumping by moridinamael informed the counter-extension argument.</p><p>Earlier public notes by moridinamael proposed a flux argument. In note 908904, kent234535 proposed a three-controller conjecture and reported exploratory four-thread tests. The manuscript cites both contributions.</p>",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "affiliation": "The University of Melbourne",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "affiliation": "The University of Melbourne"
+    }
+  ],
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "binary multithreaded programs",
+    "formal verification",
+    "shortest paths",
+    "diameter",
+    "Lean",
+    "OEIS A290642"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/binary-multithreaded-program-diameter",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
